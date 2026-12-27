@@ -340,6 +340,8 @@ with client.beta.sessions.events.stream(session.id) as stream:
 
 ## Using the web UI
 
+Start the server, then open <http://127.0.0.1:8000/> in a browser.
+
 - Type a message in the **Message** box and press **Send message** or Enter. Shift+Enter adds a new line.
 - Event blocks appear in the **Event stream** list as they arrive:
   - **Assistant text**, pretty-printed as markdown when the block completes, and **Thinking summary**
@@ -509,7 +511,7 @@ Unit tests use `unittest` and cover guardrails, the SSE parser and content block
 python3 -m unittest discover -s tests -t . -v
 ```
 
-[`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs on pushes to `main` and on pull requests. The `merge-gate` job runs on Python 3.9 and 3.12 and executes the unit tests and the evaluations. It needs no secrets. It also fails if a `.env` file is tracked by git. To make it block merges, add the job as a required status check in the repository's branch protection rules.
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs on pushes to `main` and on pull requests. The `merge-gate` job runs on Python 3.9 and 3.12 and executes the unit tests and the evaluations. Python 3.9 runs on Ubuntu 24.04, because the current `ubuntu-latest` image has no Python 3.9 build. It needs no secrets. It also fails if a `.env` file is tracked by git. To make it block merges, add the job as a required status check in the repository's branch protection rules.
 
 ## Configuration
 
