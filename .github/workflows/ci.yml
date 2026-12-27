@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  merge-gate:
+    name: Unit tests and evals (merge gate)
+    runs-on: ubuntu-latest
+    env:
+      CHAT_MODE: mock
+      MOCK_STREAM_DELAY: "0"
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.12"]
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Confirm the mock path imports with the standard library
+        run: python -c "import chat_agent, evals; print('mock path uses the standard library')"
+
+      - name: Unit tests
+        run: python -m unittest discover -s tests -t . -v
+
+      - name: Evaluations
+        run: python -m evals.run
+
+      - name: Check that no environment file is committed
+        run: |
+          if git ls-files | grep -E '(^|/)\.env$'; then
+            echo "A .env file is tracked by git. Remove it before merging."
+            exit 1
+          fi
+          echo "No .env file is tracked."

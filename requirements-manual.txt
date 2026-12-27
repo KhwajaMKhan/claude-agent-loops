@@ -1,0 +1,5 @@
+# Optional. Mock mode does not need this file.
+# Python 3.9: last Anthropic SDK release that supports 3.9.
+anthropic==0.125.0; python_version < "3.10"
+# Python 3.10+: current Anthropic SDK.
+anthropic>=2.0.0; python_version >= "3.10"

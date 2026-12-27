@@ -1,0 +1,7 @@
+# Optional packages for the non-mock runtimes.
+# Mock mode still runs with the Python standard library only.
+-r requirements-manual.txt
+claude-agent-sdk>=0.2.205; python_version >= "3.10"
+# Anthropic SDK 2.x uses httpx2, which calls Brotli.process(..., output_buffer_limit=).
+# Brotli 1.0 and 1.1 raise TypeError on that call when a response is Brotli-compressed.
+Brotli>=1.2.0; python_version >= "3.10"
