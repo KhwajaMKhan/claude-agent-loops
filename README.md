@@ -340,6 +340,8 @@ with client.beta.sessions.events.stream(session.id) as stream:
 
 ## Using the web UI
 
+Start the server, then open <http://127.0.0.1:8000/> in a browser.
+
 - Type a message in the **Message** box and press **Send message** or Enter. Shift+Enter adds a new line.
 - Event blocks appear in the **Event stream** list as they arrive:
   - **Assistant text**, pretty-printed as markdown when the block completes, and **Thinking summary**
