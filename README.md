@@ -511,7 +511,7 @@ Unit tests use `unittest` and cover guardrails, the SSE parser and content block
 python3 -m unittest discover -s tests -t . -v
 ```
 
-[`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs on pushes to `main` and on pull requests. The `merge-gate` job runs on Python 3.9 and 3.12 and executes the unit tests and the evaluations. It needs no secrets. It also fails if a `.env` file is tracked by git. To make it block merges, add the job as a required status check in the repository's branch protection rules.
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs on pushes to `main` and on pull requests. The `merge-gate` job runs on Python 3.9 and 3.12 and executes the unit tests and the evaluations. Python 3.9 runs on Ubuntu 24.04, because the current `ubuntu-latest` image has no Python 3.9 build. It needs no secrets. It also fails if a `.env` file is tracked by git. To make it block merges, add the job as a required status check in the repository's branch protection rules.
 
 ## Configuration
 
